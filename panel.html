@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sidekick Copilot</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>Sidekick Copilot</h1>
+      <div class="header-controls">
+        <button id="contextToggle" class="btn btn-secondary" title="Toggle page context">
+          <span class="icon">🌐</span>
+        </button>
+        <button id="settingsBtn" class="btn btn-secondary" title="Settings">
+          <span class="icon">⚙️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Context Controls -->
+    <div class="context-controls">
+      <button id="usePageContext" class="btn btn-primary" title="Attach visible page text to the prompt (privacy-safe; manual)">
+        Use page context
+      </button>
+      <button id="useSelection" class="btn btn-primary" title="Use only selected text">
+        Use selection only
+      </button>
+    </div>
+
+    <!-- Chat Area -->
+    <div class="chat-container">
+      <div id="chatMessages" class="chat-messages"></div>
+      
+      <!-- Typing indicator -->
+      <div id="typingIndicator" class="typing-indicator hidden">
+        <div class="typing-avatar">🤖</div>
+        <div class="typing-content">
+          <div class="typing-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="typing-text">Thinking...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="input-area">
+      <div class="input-container">
+        <textarea 
+          id="promptInput" 
+          placeholder="Ask me anything..."
+          rows="3"
+        ></textarea>
+        <div class="input-buttons">
+          <button id="sendBtn" class="btn btn-primary">Send</button>
+          <button id="insertBtn" class="btn btn-secondary" title="Paste the last answer where your cursor is" disabled>
+            Insert
+          </button>
+        </div>
+      </div>
+      
+      <!-- System Prompt Toggle -->
+      <div class="system-prompt-toggle">
+        <button id="systemPromptToggle" class="btn btn-text">
+          <span class="icon">🔧</span>
+          System Prompt
+        </button>
+      </div>
+      
+      <!-- System Prompt Input (collapsible) -->
+      <div id="systemPromptContainer" class="system-prompt-container hidden">
+        <textarea 
+          id="systemPromptInput" 
+          placeholder="Customize the assistant's behavior..."
+          rows="3"
+        ></textarea>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <button id="copyBtn" class="btn btn-secondary" title="Copy last response">
+        Copy
+      </button>
+      <button id="clearBtn" class="btn btn-secondary" title="Clear chat">
+        Clear
+      </button>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button id="closeSettings" class="btn btn-text">&times;</button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="setting-group">
+          <label for="providerSelect">Provider:</label>
+          <select id="providerSelect">
+            <option value="openai">OpenAI</option>
+            <option value="ollama">Ollama</option>
+          </select>
+        </div>
+        
+        <!-- OpenAI Settings -->
+        <div id="openaiSettings" class="provider-settings">
+          <div class="setting-group">
+            <label for="openaiApiKey">API Key:</label>
+            <input type="password" id="openaiApiKey" placeholder="sk-...">
+          </div>
+          <div class="setting-group">
+            <label for="openaiModel">Model:</label>
+            <input type="text" id="openaiModel" value="gpt-4o-mini">
+          </div>
+        </div>
+        
+        <!-- Ollama Settings -->
+        <div id="ollamaSettings" class="provider-settings hidden">
+          <div class="setting-group">
+            <label for="ollamaBaseUrl">Base URL:</label>
+            <input type="text" id="ollamaBaseUrl" value="http://localhost:11434">
+          </div>
+          <div class="setting-group">
+            <label for="ollamaModel">Model:</label>
+            <input type="text" id="ollamaModel" value="llama3.2">
+          </div>
+        </div>
+        
+        <!-- Common Settings -->
+        <div class="setting-group">
+          <label for="temperature">Temperature:</label>
+          <input type="range" id="temperature" min="0" max="2" step="0.1" value="0.7">
+          <span id="temperatureValue">0.7</span>
+        </div>
+        
+        <div class="setting-group">
+          <label for="maxTokens">Max Tokens:</label>
+          <input type="number" id="maxTokens" min="100" max="4000" value="1000">
+        </div>
+        
+        <div class="setting-group">
+          <label>
+            <input type="checkbox" id="autoSendPageContent">
+            Auto-send page content (privacy: off by default)
+          </label>
+        </div>
+      </div>
+      
+      <div class="modal-footer">
+        <button id="saveSettings" class="btn btn-primary">Save</button>
+        <button id="cancelSettings" class="btn btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Shared utilities -->
+  <script src="shared/util.js"></script>
+  <script src="shared/storage.js"></script>
+  
+  <!-- Managers -->
+  <script src="shared/managers/SettingsManager.js"></script>
+  <script src="shared/managers/ChatManager.js"></script>
+  <script src="shared/managers/UIManager.js"></script>
+  
+  <!-- Main panel -->
+  <script src="panel-modular.js"></script>
+</body>
+</html>

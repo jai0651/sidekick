@@ -1,0 +1,50 @@
+{
+  "name": "sidekick-copilot",
+  "version": "1.0.0",
+  "description": "A Copilot-like Chrome extension with side panel chat, page context reading, and AI-powered text insertion",
+  "main": "background-modular.js",
+  "scripts": {
+    "generate-icons": "node generate-icons.js",
+    "check": "node generate-icons.js",
+    "build": "echo 'No build step required - this is a plain Chrome extension'",
+    "test": "echo 'No tests configured yet'"
+  },
+  "keywords": [
+    "chrome-extension",
+    "ai-assistant",
+    "copilot",
+    "side-panel",
+    "openai",
+    "ollama",
+    "llm",
+    "chat",
+    "productivity"
+  ],
+  "author": "Sidekick Copilot Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/sidekick-copilot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/sidekick-copilot/issues"
+  },
+  "homepage": "https://github.com/yourusername/sidekick-copilot#readme",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "devDependencies": {},
+  "dependencies": {},
+  "manifest": {
+    "version": 3,
+    "permissions": [
+      "storage",
+      "activeTab",
+      "scripting",
+      "sidePanel"
+    ],
+    "host_permissions": [
+      "<all_urls>"
+    ]
+  }
+}
